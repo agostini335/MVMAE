@@ -1,13 +1,16 @@
 # Structure is Supervision: Multiview Masked Autoencoders for Radiology
 
+This repository contains the code for the paper "*Structure is Supervision: Multiview Masked Autoencoders
+for Radiology*" published at the Transactions on Machine Learning Research (TMLR) Journal.
 
-This repository contains the implementation of **Multiview Masked Autoencoder (MVMAE)** and **MVMAE-V2T**, self-supervised frameworks for representation learning from structured medical imaging data, together with the studied baselines.  
-
-**MVMAE** leverages the multi-view organization of radiology studies through masked reconstruction and cross-view alignment, while **MVMAE-V2T** integrates radiology reports as an auxiliary text-based signal.
-
-All datasets can be downloaded from publicly available sources (see relevant information in the paper). The harmonization map proposed and used to acquire the labels in the Padchest dataset is stored in the  ``/utils`` directory as ``padchest_to_mimic_mapping.csv``.
+**Abstract**: Building robust medical machine learning systems requires pretraining strategies that exploit the intrinsic structure present in clinical data. We introduce Multiview Masked Autoencoder (MVMAE), a self-supervised framework that leverages the natural multi-view organization of radiology studies to learn view-invariant and disease-relevant representations. MVMAE combines masked image reconstruction with cross-view alignment, transforming clinical redundancy across projections into a powerful self-supervisory signal. We further extend this approach with MVMAE-V2T, which incorporates radiology reports as an auxiliary text-based learning signal to enhance semantic grounding while preserving fully vision-based inference. Evaluated on a downstream disease classification task on three large-scale public datasets, MIMIC-CXR, CheXpert, and PadChest, MVMAE consistently outperforms supervised and vision–language baselines. Furthermore, MVMAE-V2T provides additional gains, particularly in low-label regimes where structured textual supervision is most beneficial. Together, these results establish the importance of structural and textual supervision as complementary paths toward scalable, clinically grounded medical foundation models.
 
 ---
+
+This repository provides the official implementation of **Multiview Masked Autoencoder (MVMAE)** and **MVMAE-V2T**, as well as the experimental baselines discussed in the paper. All datasets can be downloaded from publicly available sources (see relevant information in the paper). The harmonization map proposed and used to acquire the labels in the Padchest dataset is stored in the  ``/utils`` directory as ``padchest_to_mimic_mapping.csv``.
+
+
+## Instructions
 
 ## 1) MVMAE Pretraining
 
@@ -42,3 +45,15 @@ python main_mm_mae.py ++offline_eval.do_offline_eval=True ++training.do_pretrain
 ```
 
 ![Offline Evaluation](figures/OFFLINE_EVAL.png)
+
+## Citing
+To cite this work please use the following BibTEX entry:
+
+```
+@article{laguna2025structure,
+  title={Structure is Supervision: Multiview Masked Autoencoders for Radiology},
+  author={Laguna, Sonia and Agostini, Andrea and Ryser, Alain and Ruiperez-Campillo, Samuel and Cannistraci, Irene and Vandenhirtz, Moritz and Mandt, Stephan and Deperrois, Nicolas and Nooralahzadeh, Farhad and Krauthammer, Michael and others},
+  journal={Transactions on Machine Learning Research (TMLR)},
+  year={2026}
+}
+```
