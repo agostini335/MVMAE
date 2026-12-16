@@ -46,6 +46,9 @@ python main_mm_mae.py ++offline_eval.do_offline_eval=True ++training.do_pretrain
 
 ![Offline Evaluation](figures/OFFLINE_EVAL.png)
 
+## Clarifications:
+Note on PadChest label mapping: If a source label appears multiple times in utils/padchest_to_mimic_mapping.csv, use its last occurrence to reproduce the mapping used in our experiments.
+
 ## Citing
 To cite this work please use the following BibTEX entry:
 
